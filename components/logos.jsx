@@ -103,3 +103,24 @@ export function BrandMark({ src, name, size = 40, round = false }) {
     </span>
   );
 }
+
+// A logo's own brand colour, for the few places that show logos as coloured app tiles.
+// Near-black brands (Next.js, GitHub, Vercel, Expo) return null: draw those in the ink colour.
+export function techHex(name) {
+  const brand = BRAND[keyOf(name)];
+  if (!brand) return null;
+  const hex = brand.hex;
+  const n = parseInt(hex, 16);
+  const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return lum < 40 ? null : `#${hex}`;
+}
+
+// An app-icon style tile: the brand colour as the background, the logo in
+// white (or ink, when the brand colour is too light for white to read).
+export function techTile(name) {
+  const brand = BRAND[keyOf(name)];
+  if (!brand) return null;
+  const n = parseInt(brand.hex, 16);
+  const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return { bg: `#${brand.hex}`, fg: lum > 170 ? '#151a2d' : '#ffffff' };
+}
