@@ -212,7 +212,7 @@ export function Experience({ items }) {
       <ol className="sec-body space-y-5">
         {items.map((e) => (
           <li key={e.id} className="rail-item relative flex gap-3">
-            <BrandMark src={e.logo_url} name={e.organization || e.title} size={36} />
+            <BrandMark src={e.logo_url} name={e.organization || e.title} size={36} colored />
             <div className="min-w-0">
               {/* Date on its own line above the title, so long labels never push
                   out of a narrow card. */}
@@ -335,7 +335,7 @@ export function Certifications({ items, full = false }) {
           const body = (
             <div className={`${c.url ? 'tile-link' : 'tile'} flex items-center gap-3 px-3.5 py-3`}>
               {logo && (
-                <span className="brand-mark rounded-xl" style={{ width: 36, height: 36 }} aria-hidden="true">
+                <span className="brand-mark brand-mark-colour rounded-xl" style={{ width: 36, height: 36, ...techTile(logo) }} aria-hidden="true">
                   <TechLogo name={logo} size={18} />
                 </span>
               )}

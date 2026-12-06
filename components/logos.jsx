@@ -118,9 +118,25 @@ export function issuerLogoName(issuer) {
 //   tech:<name>   one of the tech logos above
 //   anything else shown as a picture, greyed so it sits in the same family
 //   no logo       the initials
-export function BrandMark({ src, name, size = 40, round = false }) {
+// Company colours for the coloured marks (Experience): the silhouette sits in
+// white on its organisation's colour, like an app icon.
+const ORG_COLOUR = {
+  'malaya-mono': '#7B4A2B', // Malaya Villas brown
+  'nam-mono': '#1D3F8F', // NAM Builders navy
+  'batstate-mono': '#C8102E', // Batangas State University red
+  'fixlink-mono': '#18181b',
+  'lexus-mono': '#18181b',
+};
+// Pictures that have a full-colour version to show instead.
+const COLOUR_PICTURE = { '/logos/papafix.png': '/work/papafix/icon-customer.webp' };
+// Glyph-only tools that still get a colour tile.
+const GLYPH_TILE = { remotion: { background: '#0B84F3', color: '#ffffff' } };
+const INK_TILE = { background: '#27272a', color: '#ffffff' };
+
+export function BrandMark({ src, name, size = 40, round = false, colored = false }) {
   const shape = round ? 'rounded-full' : 'rounded-xl';
   const box = { width: size, height: size };
+  if (colored) return <ColourMark src={src} name={name} size={size} shape={shape} box={box} />;
   // "tech:shopify" borrows a tech logo, for work best known by its platform.
   if (src && src.startsWith('tech:')) {
     return (
@@ -159,12 +175,57 @@ export function BrandMark({ src, name, size = 40, round = false }) {
   );
 }
 
+function initialsOf(name) {
+  const words = (name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  return /^[A-Z]{2,}$/.test(words[0] || '')
+    ? words[0].slice(0, 2)
+    : words.slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+}
+
+function ColourMark({ src, name, size, shape, box }) {
+  const cls = `brand-mark brand-mark-colour ${shape}`;
+  if (src && src.startsWith('tech:')) {
+    const tech = src.slice(5);
+    const tile = techTile(tech) || GLYPH_TILE[keyOf(tech)] || INK_TILE;
+    return (
+      <span className={cls} style={{ ...box, ...tile }} aria-hidden="true">
+        <TechLogo name={tech} size={Math.round(size * 0.5)} />
+      </span>
+    );
+  }
+  if (!src) {
+    return (
+      <span className={cls} style={{ ...box, ...INK_TILE, fontSize: Math.round(size * 0.34) }} aria-hidden="true">
+        {initialsOf(name)}
+      </span>
+    );
+  }
+  const mono = src.match(/\/([^/]+)-mono\.(png|svg|webp)(\?|$)/);
+  if (mono) {
+    const inset = Math.round(size * 0.2);
+    const mask = `url("${src}") center / contain no-repeat`;
+    return (
+      <span className={cls} style={{ ...box, background: ORG_COLOUR[mono[1] + '-mono'] || INK_TILE.background }} aria-hidden="true">
+        <span style={{ width: size - inset * 2, height: size - inset * 2, background: '#ffffff', WebkitMask: mask, mask }} />
+      </span>
+    );
+  }
+  return (
+    <span className={`${cls} overflow-hidden`} style={box} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={COLOUR_PICTURE[src] || src} alt="" width={size} height={size} loading="lazy" decoding="async"
+        className="w-full h-full object-cover" />
+    </span>
+  );
+}
+
 // The tech stack's app-icon tiles: the brand colour as the background, the logo
 // in white (or ink, when the brand colour is too light for white to read).
 // Skills without a brand mark return null and keep the plain tile.
 export function techTile(name) {
   const key = keyOf(name);
   if (CUSTOM[key]) return { ...CUSTOM[key].tile, '--tile-bg': CUSTOM[key].tile.background };
+  if (GLYPH_TILE[key]) return GLYPH_TILE[key];
   const brand = BRAND[key];
   if (!brand) return null;
   const n = parseInt(brand.hex, 16);

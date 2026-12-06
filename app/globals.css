@@ -96,6 +96,10 @@
   .tile .brand-mark, .tile-link .brand-mark {
     @apply bg-white dark:bg-zinc-900;
   }
+  /* Coloured marks (Experience, certifications) bring their own fill. */
+  .brand-mark-colour {
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.12), 0 6px 16px -10px rgba(24,24,27,0.35);
+  }
   /* The line joining one experience to the next, behind the marks. */
   .rail-item:not(:last-child)::before {
     content: '';
