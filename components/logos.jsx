@@ -34,6 +34,53 @@ const GLYPH = {
   remotion: Clapperboard, 'motion graphics': Clapperboard,
 };
 
+// Marks simple-icons doesn't carry (Microsoft pulled theirs; SQL and GIS have
+// no single brand), drawn here in one colour so they also work monochrome.
+// `tile` is the app-icon colour pair used by the tech stack.
+const CUSTOM = {
+  'power bi': {
+    tile: { background: '#F2C811', color: '#252423' },
+    mark: (
+      <>
+        <rect x="3.5" y="13" width="4.2" height="8" rx="1.2" />
+        <rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.2" />
+        <rect x="16.3" y="3" width="4.2" height="18" rx="1.2" />
+      </>
+    ),
+  },
+  'microsoft excel': {
+    tile: { background: '#107C41', color: '#ffffff' },
+    mark: (
+      <>
+        <rect x="12.5" y="4" width="9" height="16" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M12.5 9.3h9M12.5 14.6h9M17 4v16" fill="none" stroke="currentColor" strokeWidth="1.3" opacity="0.7" />
+        <rect x="2.5" y="6" width="11" height="12" rx="1.6" />
+        <path d="M5.4 8.8l5.2 6.4M10.6 8.8l-5.2 6.4" fill="none" stroke="var(--tile-bg, #fff)" strokeWidth="1.9" strokeLinecap="round" />
+      </>
+    ),
+  },
+  sql: {
+    tile: { background: '#2F6DB5', color: '#ffffff' },
+    mark: (
+      <g fill="none" stroke="currentColor" strokeWidth="1.8">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
+        <path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" />
+        <path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" />
+      </g>
+    ),
+  },
+  'gis mapping': {
+    tile: { background: '#1A9E6E', color: '#ffffff' },
+    mark: (
+      <>
+        <path d="M2.5 6.5l6-2.3 7 2.3 6-2.3v13.3l-6 2.3-7-2.3-6 2.3z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M15.5 6.8c-2.3 0-4 1.75-4 3.9 0 2.9 4 6.8 4 6.8s4-3.9 4-6.8c0-2.15-1.7-3.9-4-3.9zm0 5.4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" />
+      </>
+    ),
+  },
+};
+CUSTOM.excel = CUSTOM['microsoft excel'];
+
 const keyOf = (name) => (name || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').trim();
 
 export function TechLogo({ name, size = 22 }) {
@@ -43,6 +90,14 @@ export function TechLogo({ name, size = 22 }) {
     return (
       <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
         <path d={brand.path} />
+      </svg>
+    );
+  }
+  const custom = CUSTOM[key];
+  if (custom) {
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+        {custom.mark}
       </svg>
     );
   }
@@ -108,7 +163,9 @@ export function BrandMark({ src, name, size = 40, round = false }) {
 // in white (or ink, when the brand colour is too light for white to read).
 // Skills without a brand mark return null and keep the plain tile.
 export function techTile(name) {
-  const brand = BRAND[keyOf(name)];
+  const key = keyOf(name);
+  if (CUSTOM[key]) return { ...CUSTOM[key].tile, '--tile-bg': CUSTOM[key].tile.background };
+  const brand = BRAND[key];
   if (!brand) return null;
   const n = parseInt(brand.hex, 16);
   const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
