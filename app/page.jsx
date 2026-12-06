@@ -1,8 +1,15 @@
 import { getPortfolioData } from '@/lib/publicData';
-import { accentStyle, mergeLayout, renderSection } from '@/components/portfolioSections';
-import BentoGrid from '@/components/BentoGrid';
-import PhoneChrome from '@/components/PhoneChrome';
 import Link from 'next/link';
+import './home.css';
+import { accentStyle } from '@/components/portfolioSections';
+import AppStack from '@/components/AppStack';
+import ProjectPicker from '@/components/ProjectPicker';
+import Motion from '@/components/home/Motion';
+import Nav from '@/components/home/Nav';
+import Hero from '@/components/home/Hero';
+import About, { SecHead } from '@/components/home/About';
+import Contact from '@/components/home/Contact';
+import CountUp from '@/components/home/CountUp';
 
 // ISR: regenerated in the background at most once a minute.
 export const revalidate = 60;
@@ -55,37 +62,56 @@ export default async function Home() {
     sameAs: socials.map((s) => s.url),
   };
 
-  // Support both new bento format (array) and old section_config format (object)
-  const layout = mergeLayout(profile.section_config);
-
-  const visibleItems = layout
-    .filter((s) => s.visible !== false)
-    .sort((a, b) => a.y - b.y || a.x - b.x);
-
-  const accent = accentStyle(profile.accent_color);
-
-  const cells = visibleItems
-    .map((s) => ({ i: s.i, x: s.x, w: s.w, h: s.h, node: renderSection(s.i, data) }))
-    .filter((it) => it.node);
+  const { tech, projects, stats, highlights } = data;
+  const published = projects.filter((p) => p.published !== false && p.slug);
+  const featured = published.filter((p) => p.featured);
+  // The page's one colour is the access card's red from the CMS.
+  const card = highlights.find((h) => h.kind === 'access_card')?.card_color;
+  const acc = /^#[0-9a-f]{6}$/i.test(card || '') ? card : '#d0112b';
+  const words = (profile.name || '').split(' ');
+  const gh = socials.find((s) => /github/i.test(s.platform));
+  const handle = gh ? { url: gh.url, name: gh.url.replace(/\/$/, '').split('/').pop() } : null;
 
   return (
-    // Room below for the floating tab bar (every size); above for the phone's top bar.
-    <main className={`wallpaper max-w-5xl mx-auto px-4 pt-16 pb-28 sm:pt-8 sm:pb-32${accent ? ' accent-on' : ''}`} style={accent || undefined}>
+    <main className="h-root" style={{ '--acc': acc, ...(accentStyle(acc) || {}) }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Motion />
+      <Nav first={words[0]?.toLowerCase()} last={words.at(-1)?.toLowerCase()} />
 
-      <PhoneChrome profile={profile} socials={socials} sections={cells.map((c) => c.i)} />
+      <Hero profile={profile} projects={published} handle={handle} />
 
-      <BentoGrid items={cells} />
+      <About data={data} />
 
-      <footer className="text-center text-sm text-zinc-500 mt-10 pb-4">
-        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-        <p className="text-xs text-zinc-400 dark:text-zinc-600 mt-1.5">
-          Design inspired by{' '}
-          <a href="https://bryllim.com" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-zinc-600 dark:hover:text-zinc-400">
-            bryllim.com
-          </a>
+      <section id="work" className="hsec work">
+        <SecHead n="02" label="my works" />
+        <div className="work-top">
+          <h2 className="work-h" data-rv>I build for people.</h2>
+          <Link href="/projects" className="work-all" data-rv>view all projects →</Link>
+        </div>
+        <p className="work-sub" data-rv style={{ '--d': '100ms' }}>
+          the systems small businesses actually run on.
         </p>
-      </footer>
+        <div className="work-body accent-on">
+          <AppStack />
+          <ProjectPicker
+            items={featured.map(({ id, slug, title, description, url, display_url, cover_image_url, preview_video_url, published: pub }) =>
+              ({ id, slug, title, description, url, display_url, cover_image_url, preview_video_url, published: pub }))}
+          />
+        </div>
+
+        {stats.length > 0 && (
+          <ul className="stats" aria-label="By the numbers">
+            {stats.map((s, i) => (
+              <li key={s.id} data-rv style={{ '--d': `${i * 90}ms` }}>
+                <b><CountUp value={s.value} /></b>
+                <span>{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <Contact profile={profile} socials={socials} tech={tech} />
     </main>
   );
 }
