@@ -69,8 +69,6 @@ export default async function Home() {
   const card = highlights.find((h) => h.kind === 'access_card')?.card_color;
   const acc = /^#[0-9a-f]{6}$/i.test(card || '') ? card : '#d0112b';
   const words = (profile.name || '').split(' ');
-  const gh = socials.find((s) => /github/i.test(s.platform));
-  const handle = gh ? { url: gh.url, name: gh.url.replace(/\/$/, '').split('/').pop() } : null;
 
   return (
     <main className="h-root" style={{ '--acc': acc, ...(accentStyle(acc) || {}) }}>
@@ -78,7 +76,7 @@ export default async function Home() {
       <Motion />
       <Nav first={words[0]?.toLowerCase()} last={words.at(-1)?.toLowerCase()} />
 
-      <Hero profile={profile} projects={published} handle={handle} />
+      <Hero profile={profile} />
 
       <About data={data} />
 

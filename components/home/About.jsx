@@ -49,10 +49,10 @@ export default function About({ data }) {
       <SecHead n="01" label="about me" />
       <div className="about-grid">
         <div className="about-intro">
-          <Spread text="hello, world!" className="hello" />
-          <Spread text="got a minute? let me introduce myself." className="sub" words delay={8} />
+          <h2 className="about-hello" data-rv>hello, world<span>!</span></h2>
+          <p className="about-sub" data-rv style={{ '--d': '80ms' }}>got a minute? let me introduce myself.</p>
 
-          <h2 className="about-h" data-rv>my profile</h2>
+          <h3 className="about-h" data-rv>my profile</h3>
           {paras.map((p, i) => (
             <p key={i} className="about-p" data-rv style={{ '--d': `${i * 80}ms` }}>{p}</p>
           ))}
