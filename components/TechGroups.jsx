@@ -26,7 +26,7 @@ export default function TechGroups({ groups }) {
             <ul className="tech-grid">
               {g.items.map((t) => (
                 <li key={t.id} className="tech-tile">
-                  <span className="tech-logo">{t.logo}</span>
+                  <span className={`tech-logo${t.tile ? ' brand' : ''}`} style={t.tile || undefined}>{t.logo}</span>
                   <span className="tech-name">{t.name}</span>
                 </li>
               ))}

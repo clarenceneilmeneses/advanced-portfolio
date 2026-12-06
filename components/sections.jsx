@@ -9,7 +9,7 @@ import TechGroups from './TechGroups';
 import GlassLink from './GlassLink';
 import ProjectPicker from './ProjectPicker';
 import AppStack from './AppStack';
-import { BrandMark, TechLogo, issuerLogoName } from './logos';
+import { BrandMark, TechLogo, issuerLogoName, techTile } from './logos';
 
 export function ViewAll({ href }) {
   return (
@@ -240,7 +240,7 @@ export function TechStack({ items, full = false }) {
   // switch (a client component) never has to ship the icon paths itself.
   const groups = Object.entries(grouped).map(([cat, list]) => ({
     cat,
-    items: list.map((t) => ({ id: t.id, name: t.name, logo: <TechLogo name={t.name} /> })),
+    items: list.map((t) => ({ id: t.id, name: t.name, logo: <TechLogo name={t.name} />, tile: techTile(t.name) })),
   }));
   return (
     <section className="sec">

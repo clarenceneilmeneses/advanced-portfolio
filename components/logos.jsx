@@ -8,9 +8,9 @@ import {
   BarChart3, ClipboardCheck, Clapperboard, Code2, Database, Map as MapIcon, Sheet, Smartphone, Webhook,
 } from './icons';
 
-// Logos are drawn in the text colour, never in their brand colours: the page is
-// one neutral family with the accent as its only colour, so a row of logos
-// reads as part of the page rather than a strip of stickers.
+// Logos are drawn in the text colour (the tech stack tiles are the one exception,
+// see techTile below): the page is one neutral family with the accent as its
+// only colour, so a row of logos reads as part of the page.
 
 // Brand marks (simple-icons paths, 24×24). Keys are lower-cased names with
 // anything in brackets dropped, so "Shopify (Liquid)" finds "shopify".
@@ -102,4 +102,15 @@ export function BrandMark({ src, name, size = 40, round = false }) {
         className="w-full h-full object-cover grayscale" />
     </span>
   );
+}
+
+// The tech stack's app-icon tiles: the brand colour as the background, the logo
+// in white (or ink, when the brand colour is too light for white to read).
+// Skills without a brand mark return null and keep the plain tile.
+export function techTile(name) {
+  const brand = BRAND[keyOf(name)];
+  if (!brand) return null;
+  const n = parseInt(brand.hex, 16);
+  const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return { background: `#${brand.hex}`, color: lum > 170 ? '#18181b' : '#ffffff' };
 }
