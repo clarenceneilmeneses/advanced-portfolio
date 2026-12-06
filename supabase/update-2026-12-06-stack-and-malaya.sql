@@ -1,8 +1,9 @@
 -- =============================================================
 -- Tech stack + Malaya case study refresh, 2026-12-06
 --   Stack: adds what the recent work actually runs on (Three.js, Leaflet,
---   the Claude API, Xendit, Meta Graph API, Resend, GitHub Actions, Bun,
---   Vercel) and a new "APIs & Integrations" group.
+--   GitHub Actions, Bun, Vercel, Google Search Console) and a new
+--   "APIs & Integrations" group: Claude API, Xendit, Airbnb iCal sync,
+--   Meta Business Suite, Messenger, Facebook Pages, Meta Ads + CAPI, Resend.
 --   Malaya: 13 villas (was 10), 20+ staff (was 18), 230+ pull requests
 --   (was 150), plus the Messenger inbox, lead tabs, finance audit, guest
 --   checkout + Meta Conversions API and the poster studio.
@@ -36,29 +37,34 @@ insert into tech_stack (category, name, featured, sort_order) values
   ($$Frontend$$, $$Shopify (Liquid)$$, true, 19),
   ($$APIs & Integrations$$, $$Claude API$$, true, 20),
   ($$APIs & Integrations$$, $$Xendit$$, true, 21),
-  ($$APIs & Integrations$$, $$Meta Graph API$$, true, 22),
-  ($$APIs & Integrations$$, $$Resend$$, true, 23),
-  ($$Data & Analytics$$, $$Power BI$$, true, 24),
-  ($$Data & Analytics$$, $$SQL$$, true, 25),
-  ($$Data & Analytics$$, $$Microsoft Excel$$, true, 26),
-  ($$Data & Analytics$$, $$Google Analytics$$, true, 27),
-  ($$Data & Analytics$$, $$Google Ads$$, true, 28),
-  ($$Data & Analytics$$, $$GIS Mapping$$, true, 29),
-  ($$Design & Motion$$, $$Figma$$, true, 30),
-  ($$Design & Motion$$, $$Remotion$$, true, 31),
-  ($$QA & Tools$$, $$Git/GitHub$$, true, 32),
-  ($$QA & Tools$$, $$GitHub Actions$$, true, 33),
-  ($$QA & Tools$$, $$Vite$$, true, 34),
-  ($$QA & Tools$$, $$Vitest$$, true, 35),
-  ($$QA & Tools$$, $$Bun$$, true, 36),
-  ($$QA & Tools$$, $$Vercel$$, true, 37),
-  ($$QA & Tools$$, $$UAT & System Testing$$, true, 38),
-  ($$QA & Tools$$, $$Claude Code$$, true, 39);
+  ($$APIs & Integrations$$, $$Airbnb iCal Sync$$, true, 22),
+  ($$APIs & Integrations$$, $$Meta Business Suite$$, true, 23),
+  ($$APIs & Integrations$$, $$Messenger Platform$$, true, 24),
+  ($$APIs & Integrations$$, $$Facebook Pages API$$, true, 25),
+  ($$APIs & Integrations$$, $$Meta Ads & Conversions API$$, true, 26),
+  ($$APIs & Integrations$$, $$Resend$$, true, 27),
+  ($$Data & Analytics$$, $$Power BI$$, true, 28),
+  ($$Data & Analytics$$, $$SQL$$, true, 29),
+  ($$Data & Analytics$$, $$Microsoft Excel$$, true, 30),
+  ($$Data & Analytics$$, $$Google Analytics$$, true, 31),
+  ($$Data & Analytics$$, $$Google Ads$$, true, 32),
+  ($$Data & Analytics$$, $$Google Search Console$$, true, 33),
+  ($$Data & Analytics$$, $$GIS Mapping$$, true, 34),
+  ($$Design & Motion$$, $$Figma$$, true, 35),
+  ($$Design & Motion$$, $$Remotion$$, true, 36),
+  ($$QA & Tools$$, $$Git/GitHub$$, true, 37),
+  ($$QA & Tools$$, $$GitHub Actions$$, true, 38),
+  ($$QA & Tools$$, $$Vite$$, true, 39),
+  ($$QA & Tools$$, $$Vitest$$, true, 40),
+  ($$QA & Tools$$, $$Bun$$, true, 41),
+  ($$QA & Tools$$, $$Vercel$$, true, 42),
+  ($$QA & Tools$$, $$UAT & System Testing$$, true, 43),
+  ($$QA & Tools$$, $$Claude Code$$, true, 44);
 
 -- ---------- Malaya: card, stat ----------
 update projects set
   description = $$The booking site and staff back office a thirteen-villa rental business runs on: bookings, Xendit payments, Airbnb calendar sync, one inbox for nine Facebook Pages, finance and owner P&L. It replaced the owner's spreadsheets on October 1.$$,
-  tech = $$React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal, Meta Graph API, Meta Conversions API, Claude API, Resend, Recharts, Three.js, Vercel$$
+  tech = $$React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal, Meta Graph API, Messenger Platform, Meta Marketing API, Meta Pixel, Meta Conversions API, Claude API, Resend, Recharts, Three.js, Vercel$$
 where slug = $$malaya-obs$$;
 
 update stats set value = $$13$$ where label = $$villas run on the booking system I built$$;
@@ -87,13 +93,13 @@ select p.id, b.kind, b.text, b.image_url, b.caption, b.ord
     (16, $$heading$$, $$Designed for the people using it$$, $$$$, $$$$),
     (17, $$text$$, $$More than twenty staff use it every day. When some of them missed that an action was a button at all, I gave the interface a small, strict vocabulary: brown for the main step, green to confirm, red to remove, white for everything safe, every clickable word underlined, and a confirmation that names the guest, the amount and the booking code before any one-click approval. Depth comes from shades instead of lines, and related controls sit together in rounded pills. This portfolio follows the same rules, and so do the PapaFix mobile apps I redesigned afterwards.$$, $$$$, $$$$),
     (18, $$heading$$, $$Maya, the assistant$$, $$$$, $$$$),
-    (19, $$text$$, $$Maya is a small sparrow and the system's built-in assistant. In the back office she is a real Claude call over the figures already on screen, and she is never allowed to query the database or calculate a number herself, so she can never disagree with the Finance tab. The same rule runs through her other jobs: she sorts the inbox into lead tabs, writes up the finance audit and drafts a poster a day from the villas' real photos for the owner to approve, but every number she mentions was computed in code first. Everywhere else she is a picture: she sits in the top bar, flies over to open the chat, and fills every empty state on the site, guest side included.$$, $$$$, $$$$),
+    (19, $$text$$, $$Maya is a small sparrow and the system's built-in assistant. In the back office she is a real Claude call over the figures already on screen, and she is never allowed to query the database or calculate a number herself, so she can never disagree with the Finance tab. The same rule runs through her other jobs: she sorts the inbox into lead tabs, writes up the finance audit and drafts a poster a day from the villas' real photos for the owner to approve before it posts to the Facebook Pages at seven, but every number she mentions was computed in code first. Everywhere else she is a picture: she sits in the top bar, flies over to open the chat, and fills every empty state on the site, guest side included.$$, $$$$, $$$$),
     (20, $$image$$, $$$$, $$/work/malaya/maya-poses.webp$$, $$Maya's poses, each tied to a moment in the app.$$),
     (21, $$heading$$, $$A map on the About page$$, $$$$, $$$$),
     (22, $$text$$, $$The About page draws Cavite and Taal Lake from public PSA and OpenStreetMap shapes, puts a pin on every live villa, and traces a route between them as you scroll.$$, $$$$, $$$$),
     (23, $$image$$, $$$$, $$/work/malaya/about-map.webp$$, $$The About page map.$$),
     (24, $$heading$$, $$Since the switch-over$$, $$$$, $$$$),
-    (25, $$text$$, $$The system has kept growing with the business. The owner gets a report by email every night. Xendit's fees are reconciled against the gateway's own records. The P&L was rebuilt around one date rule, with a break-even per villa and a forecast. Guests can now book without making an account, and every paid booking is reported back to Meta so the ads learn which ones bring in guests. Reports gathers analytics, lead funnels, CSR performance and a PDF report builder in one place. Investors sign in to see only their own branch, and affiliates earn five percent of the bookings they bring.$$, $$$$, $$$$),
+    (25, $$text$$, $$The system has kept growing with the business. The owner gets a report by email every night. Xendit's fees are reconciled against the gateway's own records. The P&L was rebuilt around one date rule, with a break-even per villa and a forecast. Guests can now book without making an account. Ad spend and results sync from Meta Ads every hour, and every paid booking goes back to Meta through the Pixel and the Conversions API, so Reports can set what each ad cost against the bookings it actually brought in. Reports gathers analytics, lead funnels, CSR performance and a PDF report builder in one place. Investors sign in to see only their own branch, and affiliates earn five percent of the bookings they bring.$$, $$$$, $$$$),
     (26, $$heading$$, $$How I worked$$, $$$$, $$$$),
     (27, $$text$$, $$Every change ships through a pull request the owner reviews, more than 230 so far, each with a test checklist that says who checks what, and I recorded a training video for the staff. Type-checking and tests run on every pull request before it can merge. This is the project where I learned to own a system a business depends on: reading a spec closely enough to find its contradictions, asking the questions only the owner can answer, and refusing to invent a number. It is ongoing.$$, $$$$, $$$$)
   ) as b(ord, kind, text, image_url, caption)

@@ -3,7 +3,8 @@ import {
   siTailwindcss, siJavascript, siHtml5, siCss, siGoogleanalytics, siGoogleads, siGithub,
   siVite, siVitest, siFigma, siShopify, siClaude, siExpo, siTanstack, siVercel, siLeaflet,
   siXendit, siNodedotjs, siBootstrap, siGsap, siGoogle, siCisco,
-  siThreedotjs, siResend, siMeta, siGithubactions, siBun,
+  siThreedotjs, siResend, siMeta, siGithubactions, siBun, siAirbnb, siMessenger, siFacebook,
+  siGooglesearchconsole,
 } from 'simple-icons';
 import {
   BarChart3, ClipboardCheck, Clapperboard, Code2, Database, Map as MapIcon, Sheet, Smartphone, Webhook,
@@ -26,6 +27,9 @@ const BRAND = {
   'node.js': siNodedotjs, bootstrap: siBootstrap, gsap: siGsap, google: siGoogle, cisco: siCisco,
   'claude api': siClaude, 'three.js': siThreedotjs, resend: siResend, 'meta graph api': siMeta, meta: siMeta,
   'github actions': siGithubactions, bun: siBun,
+  'airbnb ical sync': siAirbnb, airbnb: siAirbnb, 'meta business suite': siMeta, 'messenger platform': siMessenger,
+  messenger: siMessenger, 'facebook pages api': siFacebook, facebook: siFacebook, 'meta ads & conversions api': siMeta,
+  'google search console': siGooglesearchconsole,
 };
 
 // Skills with no logo of their own (or whose owner doesn't publish one) get a plain glyph.
