@@ -9,6 +9,9 @@
 --   checkout + Meta Conversions API and the poster studio.
 --   The project page tech chips list every integration too. New Malaya
 --   pictures (cover, guest site, About map) ship with the code.
+--   Recent Projects: "Malaya OBS" is now "Malaya Villas"; Malaya, PapaFix
+--   Mobile and Motion films get film loops for the preview card; Motion
+--   films shows the new Malaya Villas film.
 --   Run AFTER the matching code is live (the new logos ship with it).
 -- Safe to run again: the stack and Malaya's blocks are replaced, not appended.
 -- Then: node scripts/export-fallback.mjs
@@ -106,5 +109,19 @@ select p.id, b.kind, b.text, b.image_url, b.caption, b.ord
     (27, $$text$$, $$Every change ships through a pull request the owner reviews, more than 230 so far, each with a test checklist that says who checks what, and I recorded a training video for the staff. Type-checking and tests run on every pull request before it can merge. This is the project where I learned to own a system a business depends on: reading a spec closely enough to find its contradictions, asking the questions only the owner can answer, and refusing to invent a number. It is ongoing.$$, $$$$, $$$$)
   ) as b(ord, kind, text, image_url, caption)
  where p.slug = $$malaya-obs$$;
+
+-- ---------- Recent Projects: Malaya Villas, film loops, the new Malaya film ----------
+update projects set title = $$Malaya Villas — Villa Operations & Business System$$ where slug = $$malaya-obs$$;
+update project_blocks set text = replace(text, $$I took on Malaya OBS as its developer$$, $$I took on its system, Malaya OBS, as the developer$$)
+ where project_id = (select id from projects where slug = $$malaya-obs$$);
+-- The preview card plays these 16:10 loops (they ship with the site).
+update projects set preview_video_url = $$/work/malaya/preview.mp4$$ where slug = $$malaya-obs$$;
+update projects set preview_video_url = $$/work/papafix/preview.mp4$$ where slug = $$papafix-mobile$$;
+update projects set preview_video_url = $$/work/films/preview.mp4$$ where slug = $$motion-films$$;
+-- Motion films: the new Malaya Villas film.
+update project_blocks set image_url = $$/work/films/malaya-features-v2.mp4$$, caption = $$Malaya Villas guest features, one minute.$$
+ where project_id = (select id from projects where slug = $$motion-films$$) and kind = $$video$$ and image_url like $$%malaya-features%$$;
+update project_blocks set text = $$Made for the villa business whose booking system I build. It walks the guest's side one feature per beat: thirteen villas in four provinces, a search that finds one in a few taps, the total before booking, paying the way they already do, the trip in one place and a real team one chat away, in the brand's own type and colours.$$
+ where project_id = (select id from projects where slug = $$motion-films$$) and kind = $$text$$ and text like $$Made for the villa business%$$;
 
 commit;
