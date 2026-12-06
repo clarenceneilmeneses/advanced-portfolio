@@ -421,22 +421,22 @@
       "sort_order": 0,
       "slug": "malaya-obs",
       "cover_image_url": "/work/malaya/cover.webp",
-      "tech": "React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal, Meta Graph API, Messenger Platform, Meta Marketing API, Meta Pixel, Meta Conversions API, Claude API, Resend, Recharts, Three.js, Vercel",
+      "tech": "React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal Sync, Meta Business Suite, Messenger Platform, Facebook Pages API, Meta Marketing API, Meta Pixel, Meta Conversions API, Claude API, Resend, Google Search Console, Recharts, Three.js, Vercel",
       "published": true,
       "logo_url": "/logos/malaya-mono.png",
       "preview_video_url": "/work/malaya/strip.mp4",
       "blocks": [
         {
-          "id": "8d460031-d676-46b6-9588-e55ebbf77cef",
+          "id": "380d650b-090b-4da6-9987-c87b283d83ce",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
-          "text": "Malaya Villas rents out thirteen private villas across Cavite, Tagaytay and Tarlac, and until this year the business ran on spreadsheets and Messenger threads. In August 2026 I took on Malaya OBS as its developer. What I was handed was a click-through prototype: no database, no login, no public site, and every number invented in the browser. The job was to turn it into the system the company actually runs on.",
+          "text": "Malaya Villas rents out thirteen private villas across Batangas, Cavite, Tagaytay and Tarlac, and until this year the business ran on spreadsheets and Messenger threads. In August 2026 I took on Malaya OBS as its developer. What I was handed was a click-through prototype: no database, no login, no public site, and every number invented in the browser. The job was to turn it into the system the company actually runs on.",
           "image_url": "",
           "caption": "",
           "sort_order": 1
         },
         {
-          "id": "a3541969-186e-47c1-ada0-8b6492301b27",
+          "id": "b981482f-ce58-4863-8058-5da5c5c51929",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "image",
           "text": "",
@@ -445,7 +445,7 @@
           "sort_order": 2
         },
         {
-          "id": "53a6a667-6317-4354-9437-591c89cc8b00",
+          "id": "8063440e-576a-48a6-b1ea-1b777969660d",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "What I built",
@@ -454,7 +454,7 @@
           "sort_order": 3
         },
         {
-          "id": "37a6d439-78e7-4168-92ed-46b5fb6e0a51",
+          "id": "148d6636-da0e-4130-9ec5-ca815c27c892",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "A booking website for guests and a back office for staff, on one Supabase Postgres database with row-level security per role. A guest picks dates and pays on the public site; the stay blocks the calendar, the payment lands in Finance, and staff see the next step on the booking page. Around that loop sit the calendar and pricing, one inbox for website chat and Facebook Messenger, maintenance, team roles, and a single Reports tab for every number the owner asks about.",
@@ -463,7 +463,7 @@
           "sort_order": 4
         },
         {
-          "id": "429d3a18-aaac-4807-bf97-7f1603602089",
+          "id": "4b96ba55-60dd-42d8-b679-83c71c3d7ec0",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "image",
           "text": "",
@@ -472,7 +472,7 @@
           "sort_order": 5
         },
         {
-          "id": "5986f0c7-6774-46f2-a69e-0aebbd78ac8f",
+          "id": "77aab3dd-8f51-443f-a39c-ce9cf524f3f0",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Going live",
@@ -481,7 +481,7 @@
           "sort_order": 6
         },
         {
-          "id": "11bf4978-7a35-4d21-83d2-a0081cc5deb2",
+          "id": "2723438c-3873-4b69-8abf-f62870e1068c",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "On October 1 the system replaced the owner's spreadsheets as the record for every villa: ten at the time, thirteen now. Before the switch I imported each villa's booking and cash-flow workbook and reconciled it line by line, and every month since is crosschecked against the sheets, ending in a to-do list for the staff. Guests pay through Xendit checkout, and the villa calendars sync with Airbnb, so nothing gets double-booked. Nearly six hundred bookings have gone through it since.",
@@ -490,7 +490,7 @@
           "sort_order": 7
         },
         {
-          "id": "a8e10b8c-0608-466f-90e2-32600b5a46c2",
+          "id": "feb6997b-210a-479d-a209-dfea75f86c45",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "A database that refuses to be wrong",
@@ -499,7 +499,7 @@
           "sort_order": 8
         },
         {
-          "id": "4cf804b5-c8b5-498c-880e-3df9379dc40d",
+          "id": "923885c3-e0ea-4ff2-8992-efae9cd964ae",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "Business rules live in constraints, not just TypeScript. Money is numeric, stay dates are calendar dates so Manila bookings never drift a day on a UTC server, and a GiST exclusion constraint makes a double booking physically impossible. A trigger on every table writes an audit log, so every change shows up as a plain sentence: who did what to which booking.",
@@ -508,7 +508,7 @@
           "sort_order": 9
         },
         {
-          "id": "555f2c3a-17b9-458c-ab4e-c035ba8f6eb6",
+          "id": "972b6768-62f1-4149-9922-a9d9573b23a9",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Security in the database, not the sidebar",
@@ -517,7 +517,7 @@
           "sort_order": 10
         },
         {
-          "id": "330da52e-2a95-47de-a342-84b938056e05",
+          "id": "84e43817-451c-4360-b5ea-393da28c835b",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "Staff, owners and guests share the same tables. The sidebar hides tabs and screens refuse actions, but only Postgres policies are the real boundary: a caretaker cannot read the P&L even by calling the API directly. When the owner asked for custom roles, roles became data, so policies check has_permission() instead of naming a role, and staff can be scoped to only the villas they are assigned.",
@@ -526,7 +526,7 @@
           "sort_order": 11
         },
         {
-          "id": "1c115524-5c5a-463d-94aa-bbb0e98d2a40",
+          "id": "83983a33-3ec3-4e5c-8e3b-64698d547f7e",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Finance built to the owner's own workbooks",
@@ -535,7 +535,7 @@
           "sort_order": 12
         },
         {
-          "id": "488311e9-e54a-4519-b65f-03963ba45e2e",
+          "id": "b33f94b6-5b0d-4091-8331-94f208586688",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "The owner's spreadsheets outranked the spec for Finance, so the module was built to match them cell by cell: per-villa monthly P&L, owner earnings and cash position, with breakdowns that drill down to each receipt. The importers were ported from Python to TypeScript line for line, with a verifier that had to print IDENTICAL before either changed. Payments and expenses only count once a person has verified them, and a nightly audit checks every payment against the ledger and Xendit's own records, so the finance team starts the day with a list of what doesn't match.",
@@ -544,7 +544,7 @@
           "sort_order": 13
         },
         {
-          "id": "56f312fd-fcb6-4e89-97cc-dea23ec93e53",
+          "id": "d8a525ca-1b59-4ace-82eb-ace002257d16",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Every conversation in one inbox",
@@ -553,7 +553,7 @@
           "sort_order": 14
         },
         {
-          "id": "740743bd-d3b5-4ff3-aaca-da2bb6f82436",
+          "id": "d95cff15-8f97-4e1a-8a5a-1060e8d0a50f",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "Most bookings start as a Facebook message, so the Messenger threads of all nine of the company's Pages land in the same inbox as the website chat, and each CSR sees only the villas they handle. Every thread is sorted into lead tabs: a guest who names a date is marked Qualified, with a chip that says whether the calendar is actually free, and threads where the guest is waiting on us rise to the top. Management sees each CSR's reply speed during their shift, and a team chat opens every morning at eight with the day's open nights, priorities and follow-ups.",
@@ -562,7 +562,7 @@
           "sort_order": 15
         },
         {
-          "id": "57f1873a-b7f4-4124-99e7-c886e7b2db10",
+          "id": "3e27c599-63cd-48cd-a1b7-b7af22635aaa",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Designed for the people using it",
@@ -571,7 +571,7 @@
           "sort_order": 16
         },
         {
-          "id": "d58ad917-f4a6-4bb3-8e13-20a46b7aff22",
+          "id": "d6f3c83a-fc6d-4d8c-bdb8-ad9053856154",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "More than twenty staff use it every day. When some of them missed that an action was a button at all, I gave the interface a small, strict vocabulary: brown for the main step, green to confirm, red to remove, white for everything safe, every clickable word underlined, and a confirmation that names the guest, the amount and the booking code before any one-click approval. Depth comes from shades instead of lines, and related controls sit together in rounded pills. This portfolio follows the same rules, and so do the PapaFix mobile apps I redesigned afterwards.",
@@ -580,7 +580,7 @@
           "sort_order": 17
         },
         {
-          "id": "bafd95bc-a294-429c-bef5-978f974f0693",
+          "id": "73ea988a-1a34-40b2-9421-2bb4cac112bf",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Maya, the assistant",
@@ -589,7 +589,7 @@
           "sort_order": 18
         },
         {
-          "id": "e9e8457c-c15e-4a6b-82e1-34dd996a5ae0",
+          "id": "86b1e21a-fb73-49f9-a0c9-0bf128fffd37",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "Maya is a small sparrow and the system's built-in assistant. In the back office she is a real Claude call over the figures already on screen, and she is never allowed to query the database or calculate a number herself, so she can never disagree with the Finance tab. The same rule runs through her other jobs: she sorts the inbox into lead tabs, writes up the finance audit and drafts a poster a day from the villas' real photos for the owner to approve before it posts to the Facebook Pages at seven, but every number she mentions was computed in code first. Everywhere else she is a picture: she sits in the top bar, flies over to open the chat, and fills every empty state on the site, guest side included.",
@@ -598,7 +598,7 @@
           "sort_order": 19
         },
         {
-          "id": "b256cfb4-e61c-4102-a149-0decaae9b37c",
+          "id": "dfae2b15-5e47-4077-b5bb-340069003c19",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "image",
           "text": "",
@@ -607,7 +607,7 @@
           "sort_order": 20
         },
         {
-          "id": "a57075fa-04e3-43e6-8b3c-9614e4c693af",
+          "id": "b9766753-fd37-4bea-91c3-2984ea4e700f",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "A map on the About page",
@@ -616,7 +616,7 @@
           "sort_order": 21
         },
         {
-          "id": "6f758da4-f9f4-4219-9552-566da796d493",
+          "id": "be8ab9e1-e18d-47e7-a050-5ef0de3e45cb",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "The About page draws Cavite and Taal Lake from public PSA and OpenStreetMap shapes, puts a pin on every live villa, and traces a route between them as you scroll.",
@@ -625,7 +625,7 @@
           "sort_order": 22
         },
         {
-          "id": "06c6969c-6946-4952-a91b-8c2f5fe01e5f",
+          "id": "9670d0d5-8d9c-4c7f-9f77-6a7c55092481",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "image",
           "text": "",
@@ -634,7 +634,7 @@
           "sort_order": 23
         },
         {
-          "id": "02b93b83-8756-4d0e-af0e-6b12c28cc72c",
+          "id": "3981e078-a6e9-4404-8c6f-e631129c0844",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "Since the switch-over",
@@ -643,7 +643,7 @@
           "sort_order": 24
         },
         {
-          "id": "071f6b29-05d2-48f7-be2b-9595aa8dd850",
+          "id": "e286624f-7ac0-4936-827f-f7a8e98dc69e",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "The system has kept growing with the business. The owner gets a report by email every night. Xendit's fees are reconciled against the gateway's own records. The P&L was rebuilt around one date rule, with a break-even per villa and a forecast. Guests can now book without making an account. Ad spend and results sync from Meta Ads every hour, and every paid booking goes back to Meta through the Pixel and the Conversions API, so Reports can set what each ad cost against the bookings it actually brought in. Reports gathers analytics, lead funnels, CSR performance and a PDF report builder in one place. Investors sign in to see only their own branch, and affiliates earn five percent of the bookings they bring.",
@@ -652,7 +652,7 @@
           "sort_order": 25
         },
         {
-          "id": "b7af7d90-1882-4658-a520-57b3d1a8154c",
+          "id": "b88236a0-aa4a-47ad-9f3b-1d1500213795",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "heading",
           "text": "How I worked",
@@ -661,7 +661,7 @@
           "sort_order": 26
         },
         {
-          "id": "73bdc692-b032-4454-aa4a-8527daa1645b",
+          "id": "300cfe86-80a3-4fea-8fc8-e9a8b7cf65b2",
           "project_id": "38cd308a-baf1-4f06-b3e0-0548b2e2c424",
           "kind": "text",
           "text": "Every change ships through a pull request the owner reviews, more than 230 so far, each with a test checklist that says who checks what, and I recorded a training video for the staff. Type-checking and tests run on every pull request before it can merge. This is the project where I learned to own a system a business depends on: reading a spec closely enough to find its contradictions, asking the questions only the owner can answer, and refusing to invent a number. It is ongoing.",

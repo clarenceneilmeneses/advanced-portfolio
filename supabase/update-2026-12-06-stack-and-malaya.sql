@@ -7,6 +7,8 @@
 --   Malaya: 13 villas (was 10), 20+ staff (was 18), 230+ pull requests
 --   (was 150), plus the Messenger inbox, lead tabs, finance audit, guest
 --   checkout + Meta Conversions API and the poster studio.
+--   The project page tech chips list every integration too. New Malaya
+--   pictures (cover, guest site, About map) ship with the code.
 --   Run AFTER the matching code is live (the new logos ship with it).
 -- Safe to run again: the stack and Malaya's blocks are replaced, not appended.
 -- Then: node scripts/export-fallback.mjs
@@ -64,7 +66,7 @@ insert into tech_stack (category, name, featured, sort_order) values
 -- ---------- Malaya: card, stat ----------
 update projects set
   description = $$The booking site and staff back office a thirteen-villa rental business runs on: bookings, Xendit payments, Airbnb calendar sync, one inbox for nine Facebook Pages, finance and owner P&L. It replaced the owner's spreadsheets on October 1.$$,
-  tech = $$React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal, Meta Graph API, Messenger Platform, Meta Marketing API, Meta Pixel, Meta Conversions API, Claude API, Resend, Recharts, Three.js, Vercel$$
+  tech = $$React 19, TypeScript, TanStack Start, TanStack Router, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Xendit, Airbnb iCal Sync, Meta Business Suite, Messenger Platform, Facebook Pages API, Meta Marketing API, Meta Pixel, Meta Conversions API, Claude API, Resend, Google Search Console, Recharts, Three.js, Vercel$$
 where slug = $$malaya-obs$$;
 
 update stats set value = $$13$$ where label = $$villas run on the booking system I built$$;
@@ -75,7 +77,7 @@ insert into project_blocks (project_id, kind, text, image_url, caption, sort_ord
 select p.id, b.kind, b.text, b.image_url, b.caption, b.ord
   from projects p,
   (values
-    (1, $$text$$, $$Malaya Villas rents out thirteen private villas across Cavite, Tagaytay and Tarlac, and until this year the business ran on spreadsheets and Messenger threads. In August 2026 I took on Malaya OBS as its developer. What I was handed was a click-through prototype: no database, no login, no public site, and every number invented in the browser. The job was to turn it into the system the company actually runs on.$$, $$$$, $$$$),
+    (1, $$text$$, $$Malaya Villas rents out thirteen private villas across Batangas, Cavite, Tagaytay and Tarlac, and until this year the business ran on spreadsheets and Messenger threads. In August 2026 I took on Malaya OBS as its developer. What I was handed was a click-through prototype: no database, no login, no public site, and every number invented in the browser. The job was to turn it into the system the company actually runs on.$$, $$$$, $$$$),
     (2, $$image$$, $$$$, $$/work/malaya/cover.webp$$, $$Malaya Villas' booking site, on a laptop and a phone.$$),
     (3, $$heading$$, $$What I built$$, $$$$, $$$$),
     (4, $$text$$, $$A booking website for guests and a back office for staff, on one Supabase Postgres database with row-level security per role. A guest picks dates and pays on the public site; the stay blocks the calendar, the payment lands in Finance, and staff see the next step on the booking page. Around that loop sit the calendar and pricing, one inbox for website chat and Facebook Messenger, maintenance, team roles, and a single Reports tab for every number the owner asks about.$$, $$$$, $$$$),
