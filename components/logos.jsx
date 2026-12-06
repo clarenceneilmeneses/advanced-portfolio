@@ -3,6 +3,7 @@ import {
   siTailwindcss, siJavascript, siHtml5, siCss, siGoogleanalytics, siGoogleads, siGithub,
   siVite, siVitest, siFigma, siShopify, siClaude, siExpo, siTanstack, siVercel, siLeaflet,
   siXendit, siNodedotjs, siBootstrap, siGsap, siGoogle, siCisco,
+  siThreedotjs, siResend, siMeta, siGithubactions, siBun,
 } from 'simple-icons';
 import {
   BarChart3, ClipboardCheck, Clapperboard, Code2, Database, Map as MapIcon, Sheet, Smartphone, Webhook,
@@ -23,6 +24,8 @@ const BRAND = {
   'claude code': siClaude, claude: siClaude, expo: siExpo, 'tanstack start': siTanstack,
   tanstack: siTanstack, vercel: siVercel, leaflet: siLeaflet, xendit: siXendit,
   'node.js': siNodedotjs, bootstrap: siBootstrap, gsap: siGsap, google: siGoogle, cisco: siCisco,
+  'claude api': siClaude, 'three.js': siThreedotjs, resend: siResend, 'meta graph api': siMeta, meta: siMeta,
+  'github actions': siGithubactions, bun: siBun,
 };
 
 // Skills with no logo of their own (or whose owner doesn't publish one) get a plain glyph.
