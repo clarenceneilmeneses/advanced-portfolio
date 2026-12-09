@@ -27,11 +27,22 @@ const no = (i) => String(i + 1).padStart(2, '0');
 // photo strips this list used to have, so for those the card shows the cover.
 const cardVideo = (url) => (url && !/\/strip\.mp4$/.test(url) ? url : null);
 
-// The card's film loop (preview_video_url): muted, plays only while on screen,
-// and never for readers who ask for reduced motion (the cover shows instead).
-function CardVideo({ src, poster, label }) {
+// Speaker glyphs for the sound button (the icon set has none).
+const SoundIcon = ({ on }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" />
+    {on ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m22 9-6 6M16 9l6 6" />}
+  </svg>
+);
+
+// The card's film loop (preview_video_url): starts muted (so it may autoplay),
+// plays only while on screen, and never for readers who ask for reduced motion
+// (the cover shows instead). The sound button lives on the card, so the choice
+// carries over when another project is picked.
+function CardVideo({ src, poster, label, muted, onToggleSound }) {
   const ref = useRef(null);
   const [still, setStill] = useState(false);
+  useEffect(() => { if (ref.current) ref.current.muted = muted; }, [muted]);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -47,11 +58,20 @@ function CardVideo({ src, poster, label }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={poster} alt={label} className="pick-fade" />;
   }
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} className="pick-fade" />;
+  return (
+    <>
+      <video ref={ref} src={src} poster={poster} muted={muted} loop playsInline preload="metadata" aria-label={label} className="pick-fade" />
+      <button type="button" className="pick-sound" onClick={onToggleSound}
+        aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>
+        <SoundIcon on={!muted} />
+      </button>
+    </>
+  );
 }
 
 export default function ProjectPicker({ items }) {
   const [active, setActive] = useState(0);
+  const [muted, setMuted] = useState(true);
   const current = items[Math.min(active, items.length - 1)];
   if (!current) return null;
   const [name, sub] = splitTitle(current.title);
@@ -99,7 +119,8 @@ export default function ProjectPicker({ items }) {
       <article className="pick-card" aria-live="polite">
         <div className="pick-card-photo">
           {cardVideo(current.preview_video_url) ? (
-            <CardVideo key={current.id} src={cardVideo(current.preview_video_url)} poster={small(current.cover_image_url)} label={`${name}, preview`} />
+            <CardVideo key={current.id} src={cardVideo(current.preview_video_url)} poster={small(current.cover_image_url)} label={`${name}, preview`}
+              muted={muted} onToggleSound={() => setMuted((m) => !m)} />
           ) : current.cover_image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={current.id} src={small(current.cover_image_url)} alt={`${name}, preview`} className="pick-fade" />
