@@ -2,6 +2,7 @@ import { getPortfolioData } from '@/lib/publicData';
 import { accentStyle, mergeLayout, renderSection } from '@/components/portfolioSections';
 import BentoGrid from '@/components/BentoGrid';
 import PhoneChrome from '@/components/PhoneChrome';
+import Logo from '@/components/Logo';
 import Link from 'next/link';
 
 // ISR: regenerated in the background at most once a minute.
@@ -78,6 +79,7 @@ export default async function Home() {
       <BentoGrid items={cells} />
 
       <footer className="text-center text-sm text-zinc-500 mt-10 pb-4">
+        <Logo className="w-9 h-auto mx-auto mb-3 text-zinc-900 dark:text-zinc-100" />
         <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
         <p className="text-xs text-zinc-400 dark:text-zinc-600 mt-1.5">
           Design inspired by{' '}
