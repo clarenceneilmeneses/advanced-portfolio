@@ -58,8 +58,7 @@ export function Header({ profile }) {
             {/* Inline so the check stays on the line with the last word when the name wraps. */}
             {p.verified && <BadgeCheck size={20} className="accent-ink text-blue-500 inline-block align-[-3px] ml-1.5" />}
           </h1>
-          {/* On a phone the theme switch lives in the top bar's pill. */}
-          <span className="max-sm:hidden"><ThemeToggle /></span>
+          <ThemeToggle />
         </div>
         {p.location && (
           <p className="hidden sm:flex items-center gap-1 text-sm text-zinc-500 mt-1">
