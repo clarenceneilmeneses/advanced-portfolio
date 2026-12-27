@@ -988,6 +988,52 @@ body, .accent-on {
 /* Jumping to a section from the phone's nav pill stops clear of the top bar. */
 .bento-cell { scroll-margin-top: 4.25rem; }
 
+/* ─── Home page: one column (app/page.jsx) ──────────────────────────────────── */
+/* Desktop reads like the phone: one thing after another, each heading on the
+   page with its card under it. Scoped to .one-col, so the inner pages that
+   share these sections keep their own look. */
+.one-col { max-width: 54.5rem; }
+.one-col-rows, .hero-row { display: flex; flex-direction: column; gap: 1.5rem; }
+.one-col-cell { min-width: 0; scroll-margin-top: 4.25rem; }
+/* Only one tech category shows, so none needs the gap a list would. */
+.one-col .tab-pill ~ .sec-body > div { margin-top: 0; }
+@media (min-width: 640px) {
+  .one-col-rows { gap: 2.75rem; }
+  .hero-row { gap: 1rem; }
+  .one-col-cell { scroll-margin-top: 2rem; }
+  .one-col .sec, .dark .one-col.wallpaper .sec { padding: 0; background: none; box-shadow: none; border-radius: 0; backdrop-filter: none; }
+  .one-col .sec-head { display: flex; margin-bottom: 1rem; padding: 0 0.25rem; }
+  .one-col .sec-head .eyebrow { display: block; }
+  .one-col .sec-head h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.02em; }
+  .one-col .sec-body {
+    padding: 1.5rem; border-radius: 1.25rem; background: rgb(255 255 255 / 0.82);
+    box-shadow: 0 1px 2px rgba(24,24,27,0.04), 0 12px 32px -20px rgba(24,24,27,0.18);
+  }
+  .dark .one-col .sec-body, .dark .one-col.wallpaper .sec-body { background: rgb(24 24 27 / 0.76); box-shadow: none; }
+  .one-col #projects .sec-body { padding: 1rem; }
+  .one-col #about .sec-body p { max-width: 44rem; }
+  /* Experience: the role on the left, its dates on the right edge. */
+  .one-col .exp { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+  .one-col .exp > p { grid-column: 1; margin-top: 0; }
+  .one-col .exp > .exp-date { grid-column: 2; grid-row: 1; font-size: 0.8125rem; }
+  /* Tech stack: one category at a time, picked from the tabs. */
+  .one-col .tab-pill { display: flex; }
+  .one-col [data-off], .one-col .tab-pill ~ .sec-body .tech-cat { display: none; }
+}
+@media (min-width: 768px) {
+  /* The contact column is a touch wider, so the email stays on one line. */
+  .one-col #footer .sec-body { grid-template-columns: 1fr 1fr 1.5fr; column-gap: 1.25rem; }
+}
+@media (min-width: 860px) {
+  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; }
+  .hero-row > .one-col-cell > * { height: 100%; }
+  .hero-row > #highlights > * > :only-child { height: 100%; }
+  .hero-row header { height: 100%; }
+  /* The profile's buttons sit as on the phone: the main step, then the pair. */
+  .hero-row .header-actions { display: grid; }
+  .hero-row .header-actions .lg-button { width: 100%; }
+}
+
 /* Scrollable but with the scrollbar hidden (admin preview column, sidebar nav) */
 .no-scrollbar {
   scrollbar-width: none;      /* Firefox */

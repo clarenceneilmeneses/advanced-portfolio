@@ -150,7 +150,7 @@ function AccessCard({ h }) {
     : undefined;
   return (
     <div
-      className={`rounded-[1.25rem] sm:rounded-2xl text-white p-6 font-mono shadow-lg ${tinted ? '' : 'bg-gradient-to-br from-zinc-800 via-zinc-900 to-black'}`}
+      className={`rounded-[1.25rem] sm:rounded-2xl text-white p-6 font-mono shadow-lg flex flex-col ${tinted ? '' : 'bg-gradient-to-br from-zinc-800 via-zinc-900 to-black'}`}
       style={tinted}
     >
       <Terminal size={28} className="mb-10 opacity-90" />
@@ -158,7 +158,7 @@ function AccessCard({ h }) {
       {!h.hide_label && (
         <p className="text-[10px] uppercase tracking-[0.2em] text-white/60 mt-1">Access Card</p>
       )}
-      <div className={`flex items-end justify-between ${h.hide_label ? 'mt-6' : 'mt-10'}`}>
+      <div className={`flex items-end justify-between mt-auto ${h.hide_label ? 'pt-6' : 'pt-10'}`}>
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">{h.subtitle}</p>
           <p className="text-sm font-semibold mt-1">{h.member_name}</p>
@@ -212,14 +212,15 @@ export function Experience({ items }) {
         {items.map((e) => (
           <li key={e.id} className="rail-item relative flex gap-3">
             <BrandMark src={e.logo_url} name={e.organization || e.title} size={36} colored />
-            <div className="min-w-0">
+            <div className="exp min-w-0">
               {/* Date on its own line above the title, so long labels never push
-                  out of a narrow card. */}
-              <p className="flex items-center gap-1.5 text-xs text-zinc-500">
+                  out of a narrow card. On the home page's wide column it moves
+                  to the right edge (.one-col .exp). */}
+              <p className="exp-date flex items-center gap-1.5 text-xs text-zinc-500">
                 {e.is_current && <span className="accent-bg w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100" title="Current role" />}
                 {e.year_label}
               </p>
-              <p className="font-semibold text-[15px] leading-snug mt-0.5">{e.title}</p>
+              <p className="exp-title font-semibold text-[15px] leading-snug mt-0.5">{e.title}</p>
               <p className="text-sm text-zinc-500">{e.organization}</p>
             </div>
           </li>

@@ -1,6 +1,5 @@
 import { getPortfolioData } from '@/lib/publicData';
 import { accentStyle, mergeLayout, renderSection } from '@/components/portfolioSections';
-import BentoGrid from '@/components/BentoGrid';
 import Logo from '@/components/Logo';
 import Link from 'next/link';
 
@@ -64,15 +63,28 @@ export default async function Home() {
 
   const accent = accentStyle(profile.accent_color);
 
+  // One column at every width, in the order set in the admin. The degree card
+  // sits beside the profile once there is room, so the two share the first row.
   const cells = visibleItems
-    .map((s) => ({ i: s.i, x: s.x, w: s.w, h: s.h, node: renderSection(s.i, data) }))
+    .map((s) => ({ i: s.i, node: renderSection(s.i, data) }))
     .filter((it) => it.node);
+  const side = cells.some((c) => c.i === 'header') && cells.find((c) => c.i === 'highlights');
+  const rows = side ? cells.filter((c) => c !== side) : cells;
 
   return (
-    <main className={`wallpaper max-w-5xl mx-auto px-4 pt-8 pb-8${accent ? ' accent-on' : ''}`} style={accent || undefined}>
+    <main className={`wallpaper one-col mx-auto px-4 pt-8 pb-8${accent ? ' accent-on' : ''}`} style={accent || undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <BentoGrid items={cells} />
+      <div className="one-col-rows">
+        {rows.map((c) => (c.i === 'header' && side ? (
+          <div key={c.i} className="hero-row">
+            <div id={c.i} className="one-col-cell">{c.node}</div>
+            <div id={side.i} className="one-col-cell">{side.node}</div>
+          </div>
+        ) : (
+          <div key={c.i} id={c.i} className="one-col-cell">{c.node}</div>
+        )))}
+      </div>
 
       <footer className="text-center text-sm text-zinc-500 mt-10 pb-4">
         <Logo className="w-9 h-auto mx-auto mb-3 text-zinc-900 dark:text-zinc-100" />

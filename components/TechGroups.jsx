@@ -2,8 +2,9 @@
 import { useState } from 'react';
 
 // The tech stack as logo tiles. On a phone one category shows at a time,
-// picked from a white tab pill whose open tab is a soft fill; from 640px up
-// every category is listed and the pill goes away.
+// picked from a white tab pill whose open tab is a soft fill. The home page
+// keeps that at every width (.one-col); on /tech-stack every category is
+// listed from 640px up and the pill goes away.
 export default function TechGroups({ groups }) {
   // groups: [{ cat, items: [{ id, name, logo }] }] — logos arrive already drawn.
   const [open, setOpen] = useState(0);
@@ -21,8 +22,8 @@ export default function TechGroups({ groups }) {
       )}
       <div className="sec-body space-y-5">
         {groups.map((g, i) => (
-          <div key={g.cat} className={i === current ? '' : 'max-sm:hidden'}>
-            <h3 className={`font-semibold text-sm mb-2.5${groups.length > 1 ? ' max-sm:hidden' : ''}`}>{g.cat}</h3>
+          <div key={g.cat} data-off={i !== current || undefined} className={i === current ? '' : 'max-sm:hidden'}>
+            <h3 className={`tech-cat font-semibold text-sm mb-2.5${groups.length > 1 ? ' max-sm:hidden' : ''}`}>{g.cat}</h3>
             <ul className="tech-grid">
               {g.items.map((t) => (
                 <li key={t.id} className="tech-tile">
