@@ -1039,13 +1039,165 @@
       ]
     },
     {
+      "id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+      "title": "Ritrato ni Max — Photography Portfolio & CMS",
+      "description": "A scroll-driven portfolio for a commercial photographer, with an admin where he changes the photos, text and layout himself.",
+      "url": "https://ritratonimax.com",
+      "display_url": "ritratonimax.com",
+      "featured": true,
+      "slug": "ritrato-ni-max",
+      "cover_image_url": "/work/ritrato/cover.webp",
+      "tech": "TypeScript, Vite, GSAP, Lenis, React 19, Supabase, PostgreSQL, Row Level Security, Vercel, Google Search Console",
+      "published": true,
+      "logo_url": "/logos/ritrato.svg",
+      "preview_video_url": "/work/ritrato/preview-silent.mp4",
+      "sort_order": 3,
+      "blocks": [
+        {
+          "id": "d5c3f542-029d-4c45-8e0f-90f6c7cc4632",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "Ritrato ni Max is the work of Maximilian Hans Briones, a commercial photographer in the Philippines who shoots portraits, graduations, weddings and food. His portfolio was a PDF deck. In December 2026 I turned it into a website that keeps the deck's look, black with white Poppins, and an admin so he can run it without me.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 1
+        },
+        {
+          "id": "7513c7d3-dd0b-4d87-b831-a55cadbd0e79",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "image",
+          "text": "",
+          "image_url": "/work/ritrato/cover.webp",
+          "caption": "The opening: his logo, with his own prints scattered around it.",
+          "sort_order": 2
+        },
+        {
+          "id": "507a83e6-b4ab-42f3-9957-437e523400a5",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "The logo is the shutter",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 3
+        },
+        {
+          "id": "fbdbcdf9-252b-4736-bb62-29af2ed878c6",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "The o in his logo is a camera aperture, so the site is built around it. It spins while the page loads. As you scroll, it grows until its blades fill the screen, then opens on his portrait and the words \"Who am I?\". The blades are drawn on a canvas that lines up with the logo's own aperture, so the logo itself seems to open.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 4
+        },
+        {
+          "id": "65d639ee-1b2c-4482-a2c7-d4d912147a4a",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "Four albums, one row",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 5
+        },
+        {
+          "id": "bb1ef53e-8f73-479a-8bc4-c1f5a5ab460a",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "The first version showed every gallery one after another, and visitors had to scroll past all of them. Max asked for something shorter. Now there is one row of covers for portraits, graduations, weddings and food, and tapping one opens its album. Each album has its own link, so he can send a couple straight to the weddings.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 6
+        },
+        {
+          "id": "4f27a83e-55a4-40f6-b119-e353caf64632",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "image",
+          "text": "",
+          "image_url": "/work/ritrato/phone.webp",
+          "caption": "On a phone: the opening, the row of covers and the weddings album.",
+          "sort_order": 7
+        },
+        {
+          "id": "6f650162-671f-4185-a94a-0cdadd6fcf2f",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "An admin he can use alone",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 8
+        },
+        {
+          "id": "16ac2559-f4fb-466b-9772-5bd06ce4200c",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "Max can edit every section, add new ones, hide them and drag them into order. He uploads photos, arranges them by dragging with a live preview, picks each album's cover and sets how it is cropped. Uploads are shrunk in the browser before they are stored, and brand logos are trimmed and turned white so they match. Changes are live on the next page load. Database policies decide who can write, and if the database can't be reached the site shows a built-in copy instead of a blank page.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 9
+        },
+        {
+          "id": "c1b574f9-60e4-412d-91c1-c0e8bff5a6ed",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "Smooth on a phone",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 10
+        },
+        {
+          "id": "d17a455b-3a62-4a2c-ab13-4d4e1ecb23e8",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "Testing on an iPhone found the first animations jumping. I replaced the scripted pinning with the browser's own sticky positioning, dropped blurs and filters on phones, let the covers swipe natively and gave every photo a lighter copy for small screens.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 11
+        },
+        {
+          "id": "b010d3b0-e783-4ce4-9f49-4d0a05ef023d",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "Found on Google",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 12
+        },
+        {
+          "id": "f820bea9-ffa4-42bf-8960-478d3145eb68",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "The site went live on Max's own domain on December 25, 2026. I set up the page details, share preview, business information and sitemap, then verified it in Google Search Console. Google had the homepage indexed within a day.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 13
+        },
+        {
+          "id": "7ad0f0b2-570b-4cf0-a2e6-58f8c71553f4",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "heading",
+          "text": "How I worked",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 14
+        },
+        {
+          "id": "8c98708e-c129-41f1-83fa-7fc4b2e0b141",
+          "project_id": "133510f5-ae06-4c0e-b1ab-65883310448a",
+          "kind": "text",
+          "text": "Max reviewed the live site and sent notes, and I worked through them in rounds: a brands section, his equipment list, 46 photos he picked himself, and the albums. When a tidy grid replaced the scattered prints in the opening, he preferred the scatter, so it went back.",
+          "image_url": "",
+          "caption": "",
+          "sort_order": 15
+        }
+      ]
+    },
+    {
       "id": "69042d51-687c-4ead-87e9-da59b6be0b22",
       "title": "Product Walkthrough Films: Motion Graphics",
       "description": "Motion-graphics films that walk through an app one action at a time. Built in code with Remotion, for my own projects and on commission.",
       "url": "",
       "display_url": "",
       "featured": true,
-      "sort_order": 3,
+      "sort_order": 4,
       "slug": "motion-films",
       "cover_image_url": "/work/films/cover.webp",
       "tech": "Remotion, React, TypeScript, FFmpeg",
@@ -1188,7 +1340,7 @@
       "url": "",
       "display_url": "",
       "featured": true,
-      "sort_order": 4,
+      "sort_order": 5,
       "slug": "nam-kpi-board",
       "cover_image_url": "/work/nam/kpi-cover.webp",
       "tech": "React 19, TypeScript, Vite, Tailwind CSS 4, Supabase, PostgreSQL, Row Level Security, Recharts",
@@ -1313,7 +1465,7 @@
       "url": "https://nam-refactored.vercel.app/",
       "display_url": "nam-internal.org",
       "featured": true,
-      "sort_order": 5,
+      "sort_order": 6,
       "slug": "nam-inventory-system",
       "cover_image_url": "/work/nam/inventory-cover.webp",
       "tech": "React 19, TypeScript, Vite, Supabase, PostgreSQL, TanStack Query, Tailwind CSS, Recharts, Vitest, PHP, MySQL",
@@ -1474,7 +1626,7 @@
       "url": "https://lumea-de.com",
       "display_url": "lumea-de.com",
       "featured": true,
-      "sort_order": 6,
+      "sort_order": 7,
       "slug": "lumea",
       "cover_image_url": "/work/lumea/cover.webp",
       "tech": "Shopify, Liquid, Python, Shopify GraphQL Admin API, Kaching Bundles",
@@ -1608,7 +1760,7 @@
       "url": "https://clarenceneilmeneses.vercel.app/",
       "display_url": "clarenceneilmeneses.vercel.app",
       "featured": true,
-      "sort_order": 7,
+      "sort_order": 8,
       "slug": "portfolio-revamped",
       "cover_image_url": "/work/portfolio/cover.webp",
       "tech": "Next.js 14, React, Supabase, PostgreSQL, Tailwind CSS, Vercel",
@@ -1742,7 +1894,7 @@
       "url": "",
       "display_url": "",
       "featured": false,
-      "sort_order": 8,
+      "sort_order": 9,
       "slug": "lexus-industrial",
       "cover_image_url": "/work/lexus/cover.webp",
       "tech": "React, TypeScript, Vite, Supabase, PostgreSQL, Tailwind CSS, GSAP",
@@ -1858,7 +2010,7 @@
       "url": "https://nambuildersandsupplycorp.com/",
       "display_url": "nambuildersandsupplycorp.com",
       "featured": false,
-      "sort_order": 9,
+      "sort_order": 10,
       "slug": "nam-landing-page",
       "cover_image_url": "/work/nam/website-cover.webp",
       "tech": "PHP, MySQL, JavaScript, Bootstrap, HTML5, CSS3",
@@ -1974,7 +2126,7 @@
       "url": "",
       "display_url": "",
       "featured": false,
-      "sort_order": 10,
+      "sort_order": 11,
       "slug": "pdao-helps",
       "cover_image_url": "/work/pdao/cover.webp",
       "tech": "PHP, MySQL, JavaScript, Leaflet.js, Chart.js, GIS Mapping, Web Accessibility",
@@ -2351,7 +2503,7 @@
     },
     {
       "id": "0a48aa4f-ac50-4aa5-9d8d-969eb5bfac2a",
-      "value": "9",
+      "value": "10",
       "label": "projects shipped",
       "sort_order": 3
     },

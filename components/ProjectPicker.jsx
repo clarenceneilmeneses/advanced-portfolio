@@ -27,6 +27,9 @@ const no = (i) => String(i + 1).padStart(2, '0');
 // photo strips this list used to have, so for those the card shows the cover.
 const cardVideo = (url) => (url && !/\/strip\.mp4$/.test(url) ? url : null);
 
+// A loop with no audio track is named …-silent.mp4 and gets no sound button.
+const hasSound = (url) => !/-silent\.mp4$/.test(url);
+
 // Speaker glyphs for the sound button (the icon set has none).
 const SoundIcon = ({ on }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -61,10 +64,12 @@ function CardVideo({ src, poster, label, muted, onToggleSound }) {
   return (
     <>
       <video ref={ref} src={src} poster={poster} muted={muted} loop playsInline preload="metadata" aria-label={label} className="pick-fade" />
-      <button type="button" className="pick-sound" onClick={onToggleSound}
-        aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>
-        <SoundIcon on={!muted} />
-      </button>
+      {hasSound(src) && (
+        <button type="button" className="pick-sound" onClick={onToggleSound}
+          aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>
+          <SoundIcon on={!muted} />
+        </button>
+      )}
     </>
   );
 }
