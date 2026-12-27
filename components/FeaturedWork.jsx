@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { siGoogleplay } from 'simple-icons';
 import { ArrowRight, ChevronRight, ExternalLink } from './icons';
 import CardVideo from './CardVideo';
 import { BrandMark } from './logos';
@@ -22,6 +21,7 @@ const FEATURED = [
     sub: 'Two apps & an admin panel',
     line: 'Home repairs, from the customer’s booking to the technician’s earnings.',
     stories: [['papafix-mobile', 'The apps'], ['papafix-admin', 'The admin panel']],
+    tag: '2 apps live on Google Play',
     play: [
       ['Customer app', 'https://play.google.com/store/apps/details?id=com.papafix.customer'],
       ['Technician app', 'https://play.google.com/store/apps/details?id=com.papafix.technician'],
@@ -44,6 +44,16 @@ function splitTitle(title = '') {
 const small = (url) => (url && /^\/work\/.+\.webp$/.test(url) ? url.replace(/\.webp$/, '-800.webp') : url);
 const hasStory = (p) => !!p?.slug && p.published !== false;
 
+// The Play mark in its own colours, so it reads as the store at a glance.
+const PlayMark = ({ size }) => (
+  <svg viewBox="0 0 24 26" width={size} height={size} aria-hidden="true">
+    <path d="M2 1.5 14 13 2 24.5Z" fill="#3BCCFF" />
+    <path d="M2 1.5 18 10.2 14 13Z" fill="#48FF48" />
+    <path d="M2 24.5 18 15.8 14 13Z" fill="#FF3A44" />
+    <path d="M18 10.2 22.5 13 18 15.8 14 13Z" fill="#FFD400" />
+  </svg>
+);
+
 function Feature({ p, f, wide, bySlug }) {
   const [n, s] = splitTitle(p.title);
   const name = f.name || n;
@@ -58,6 +68,7 @@ function Feature({ p, f, wide, bySlug }) {
         {video ? <CardVideo src={video} poster={poster} label={`${name}, preview`} />
           // eslint-disable-next-line @next/next/no-img-element
           : poster ? <img src={poster} alt="" /> : null}
+        {f.tag && <span className="feat-tag"><PlayMark size={16} />{f.tag}</span>}
         {hasStory(p) && <Link href={`/projects/${p.slug}`} className="feat-hit" aria-label={`${name}: read the story`} tabIndex={-1} />}
       </div>
       <div className="feat-body">
@@ -72,9 +83,9 @@ function Feature({ p, f, wide, bySlug }) {
         {f.play && (
           <div className="feat-play">
             {f.play.map(([label, href]) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="btn-outline feat-store" aria-label={`${label} on Google Play`}>
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d={siGoogleplay.path} fill="currentColor" /></svg>
-                {label}
+              <a key={href} href={href} target="_blank" rel="noreferrer" className="feat-store" aria-label={`${label} on Google Play`}>
+                <PlayMark size={24} />
+                <span><small>{label}</small>Google Play</span>
               </a>
             ))}
           </div>
