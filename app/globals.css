@@ -260,58 +260,72 @@
   .dark .wallpaper .sec-body { background-color: rgb(24 24 27 / 0.76); }
 }
 
-/* ─── Recent Projects picker (components/ProjectPicker.jsx) ───────────────── */
-/* A quiet list on the left, each row a link to its story; from 1024px up the
-   clicked or focused row fills the preview card on the right, which plays the
-   project's film loop. The rows carry no photos, so the card is the one thing
-   that moves. */
-.pick { display: grid; gap: 1rem; }
-@media (min-width: 1024px) {
-  .pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; }
+/* ─── Recent Projects (components/FeaturedWork.jsx) ───────────────────────── */
+/* Three projects led by their film loops: one wide, two side by side. The
+   rest is a plain list. On a phone everything stacks. */
+.feats { display: grid; gap: 1rem; }
+.feat {
+  display: flex; flex-direction: column; min-width: 0; border-radius: 1.25rem; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 2px rgba(24,24,27,0.05), 0 16px 36px -18px rgba(24,24,27,0.28);
 }
-.pick-list { display: grid; gap: 0.25rem; }
-.pick-row {
-  display: flex; align-items: center; gap: 0.75rem;
-  padding: 0.625rem 0.875rem 0.625rem 0.625rem; border-radius: 1rem;
-  transition: background-color 0.2s, box-shadow 0.2s;
+.dark .feat { background: #1f1f23; box-shadow: none; }
+@media (min-width: 640px) {
+  .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feat-wide { grid-column: 1 / -1; }
 }
-.pick-row:hover { background: rgb(255 255 255 / 0.55); }
-.dark .pick-row:hover { background: rgb(255 255 255 / 0.04); }
-.pick-row:focus-visible { outline: 2px solid var(--accent, #18181b); outline-offset: 2px; }
-/* The row the card shows, only beside the card. */
-@media (min-width: 1024px) {
-  .pick-row[data-active] { background: #fff; box-shadow: 0 1px 2px rgba(24,24,27,0.05), 0 8px 20px -12px rgba(24,24,27,0.25); }
-  .dark .pick-row[data-active] { background: #27272a; box-shadow: none; }
-}
-.pick-text { min-width: 0; flex: 1; display: grid; gap: 0.125rem; }
-.pick-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pick-sub { font-size: 0.8125rem; line-height: 1.25; color: #71717a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pick-no { flex: none; font: 500 0.6875rem/1 ui-monospace, 'JetBrains Mono', monospace; color: #a1a1aa; }
-.pick-go { flex: none; color: #a1a1aa; }
-@media (min-width: 1024px) { .pick-go { display: none; } }
-/* The preview card: desktop only. */
-.pick-card { display: none; }
-@media (min-width: 1024px) {
-  .pick-card { display: block; position: sticky; top: 1rem; border-radius: 1.25rem; overflow: hidden; background: rgb(255 255 255 / 0.9);
-    box-shadow: 0 1px 2px rgba(24,24,27,0.05), 0 16px 36px -18px rgba(24,24,27,0.28); }
-  .dark .pick-card { background: #1f1f23; box-shadow: none; }
-}
-.pick-card-photo { position: relative; aspect-ratio: 16 / 10; background: #e4e4e7; overflow: hidden; }
-.dark .pick-card-photo { background: #27272a; }
-.pick-card-photo img, .pick-card-photo video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Sound on/off for the card's film, bottom-right over the video. */
-.pick-sound {
-  position: absolute; right: 0.75rem; bottom: 0.75rem;
-  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px;
-  color: #fff; background: rgba(9, 9, 11, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+.feat-media { position: relative; aspect-ratio: 16 / 10; background: #e4e4e7; overflow: hidden; }
+.dark .feat-media { background: #27272a; }
+.feat-media img, .feat-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feat-hit { position: absolute; inset: 0; }
+/* Sound on/off, over the film and above the card's link. */
+.feat-sound {
+  position: absolute; z-index: 1; right: 0.75rem; bottom: 0.75rem;
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+  color: #fff; background: rgba(9, 9, 11, 0.6);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset; transition: background 0.15s ease, transform 0.15s ease;
 }
-.pick-sound:hover { background: rgba(9, 9, 11, 0.75); }
-.pick-sound:active { transform: scale(0.94); }
-.pick-sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.pick-fade { animation: pick-fade 0.25s ease both; }
-@keyframes pick-fade { from { opacity: 0.35; } to { opacity: 1; } }
-.pick-card-body { padding: 1.25rem 1.375rem 1.375rem; }
+.feat-sound:hover { background: rgba(9, 9, 11, 0.8); }
+.feat-sound:active { transform: scale(0.94); }
+.feat-sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.feat-body { display: flex; flex-direction: column; flex: 1; padding: 1.125rem 1.25rem 1.25rem; }
+.feat-head { display: flex; align-items: center; gap: 0.75rem; }
+.feat-name { font-weight: 600; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.015em; }
+.feat-sub { margin-top: 0.1875rem; font-size: 0.8125rem; line-height: 1.3; color: #71717a; }
+.dark .feat-sub { color: #a1a1aa; }
+.feat-line { margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: #3f3f46; text-wrap: pretty; }
+.dark .feat-line { color: #d4d4d8; }
+.feat-play { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.875rem; }
+.feat-store { padding: 0.4375rem 0.75rem; gap: 0.4rem; font-size: 0.8125rem; white-space: nowrap; }
+/* Links sit on the bottom edge, so the pair lines up whatever the text. */
+.feat-links { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; margin-top: auto; padding-top: 1rem; font-size: 0.875rem; }
+@media (min-width: 640px) {
+  .feat-wide .feat-name { font-size: 1.375rem; }
+  .feat-wide .feat-line { font-size: 1rem; }
+}
+.more-title { margin: 1.5rem 0 0.375rem 0.625rem; font-size: 0.875rem; font-weight: 600; }
+.more { display: grid; gap: 0.125rem; }
+.more-row {
+  position: relative; display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.625rem 0.875rem 0.625rem 0.625rem; border-radius: 1rem; transition: background-color 0.2s;
+}
+a.more-row:hover { background: rgb(24 24 27 / 0.045); }
+.dark a.more-row:hover { background: rgb(255 255 255 / 0.05); }
+.more-row:focus-visible { outline: 2px solid var(--accent, #18181b); outline-offset: 2px; }
+.more-text { min-width: 0; flex: 1; display: grid; gap: 0.125rem; }
+.more-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
+.more-sub { font-size: 0.8125rem; line-height: 1.25; color: #71717a; }
+.dark .more-sub { color: #a1a1aa; }
+.more-go { flex: none; color: #a1a1aa; }
+/* With a mouse, the row under it shows its cover. */
+.more-peek { display: none; }
+@media (hover: hover) and (min-width: 1024px) {
+  .more-peek {
+    display: block; position: absolute; z-index: 2; right: 2.5rem; top: 50%; width: 13rem; aspect-ratio: 16 / 10; object-fit: cover;
+    border-radius: 0.75rem; box-shadow: 0 16px 36px -14px rgba(24,24,27,0.45); pointer-events: none;
+    opacity: 0; transform: translateY(-46%); transition: opacity 0.15s ease, transform 0.2s ease;
+  }
+  .more-row:hover .more-peek, .more-row:focus-visible .more-peek { opacity: 1; transform: translateY(-50%); }
+}
 
 /* ─── PapaFix apps (components/AppStack.jsx) ───────────────────────────────── */
 /* The two Google Play apps side by side, two columns on every screen. Each
